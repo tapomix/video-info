@@ -1,0 +1,2 @@
+# base list of libraries
+pymediainfo==7.0.1

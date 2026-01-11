@@ -1,0 +1,2 @@
+# dev dependencies only (base requirements already installed in base stage)
+ruff==0.14.11
