@@ -1,0 +1,25 @@
+services:
+  video-info:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+      target: dev
+      args:
+        UID: ${USER_ID}
+        GID: ${GROUP_ID}
+        PYTHON_VERSION: ${PYTHON_VERSION}
+    image: tapomix/${CONTAINER_NAME}:dev
+    container_name: ${CONTAINER_NAME}
+    user: ${USER_ID}:${GROUP_ID}
+    # devcontainer need to write on filesystem ... => skipping read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # keep the container alive
+    command: sleep infinity
+
+    volumes:
+      - .:/app
+
+    network_mode: none
