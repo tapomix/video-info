@@ -1,0 +1,33 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/python
+{
+  "name": "Video-Info",
+
+  "dockerComposeFile": "../compose.yaml",
+  "service": "video-info",
+  "workspaceFolder": "/app",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+				"mhutchie.git-graph",
+
+				"oderwat.indent-rainbow",
+        "editorconfig.editorconfig",
+
+        "charliermarsh.ruff",
+        "ms-python.debugpy",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "tamasfe.even-better-toml"
+      ],
+
+      "settings": {
+        "python.analysis.extraPaths": ["/app/src"],
+        "python.analysis.typeCheckingMode": "basic",
+
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
