@@ -1,0 +1,14 @@
+# ide
+/.idea/
+/.vscode/
+
+# linter
+/.ruff_cache/
+/.ruff.toml
+
+# config
+/.env
+/compose.override.yaml
+
+# misc
+/TODO.md
