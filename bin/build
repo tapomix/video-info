@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# build - Build the video-info container image
+#
+# Usage: build
+
+set -e
+
+# Load config from .env
+source "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/_env.sh"
+
+echo "Building with $CONTAINER_RUNTIME..."
+
+# IMAGE_NAME + ROOT_DIR are defined in _env.sh
+$CONTAINER_RUNTIME build \
+    -f .docker/Dockerfile \
+    --target prod \
+    -t "$IMAGE_NAME" \
+    "$ROOT_DIR"

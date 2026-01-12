@@ -1,0 +1,54 @@
+#!/bin/bash
+
+# video-info - Display track information from a video file
+#
+# Usage: video-info <video_file> [--json]
+
+set -e
+
+# Load config from .env
+source "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/_env.sh"
+
+# Podman needs localhost/ prefix for local images
+# IMAGE_NAME is defined in _env.sh
+if [[ "$CONTAINER_RUNTIME" = "podman" ]]; then
+    IMAGE_NAME="localhost/$IMAGE_NAME"
+fi
+
+# Help
+if [[ $# -lt 1 || "$1" == "--help" ]]; then
+    echo "Usage: video-info <video_file> [--json]"
+    echo ""
+    echo "Options:"
+    echo "  --json    JSON output"
+    echo ""
+    echo "Examples:"
+    echo "  video-info episode-01.mkv"
+    echo "  video-info movie.mp4 --json"
+    exit 0
+fi
+
+# Get file (first argument)
+FILE_PATH="$(realpath "$1")"
+shift
+
+# Check if file exists
+if [[ ! -f "$FILE_PATH" ]]; then
+    echo "Error: File '$FILE_PATH' not found."
+    exit 1
+fi
+
+# Extract directory and filename
+FILE_DIR="$(dirname "$FILE_PATH")"
+FILE_NAME="$(basename "$FILE_PATH")"
+
+# Run container with video directory as volume
+$CONTAINER_RUNTIME run \
+    --rm \
+    --security-opt=no-new-privileges:true \
+    --read-only \
+    --cap-drop=ALL \
+    -v "$FILE_DIR:/videos:ro" \
+    "$IMAGE_NAME" \
+    "$FILE_NAME" \
+    "$@" # remaining arguments
